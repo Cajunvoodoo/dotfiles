@@ -2,8 +2,8 @@
   virtualisation.libvirtd = {
     enable = true;
     allowedBridges = [
-      "wlp0s20f3"
-      "virbr0"
+      # "wlp0s20f3"
+      # "virbr0"
     ];
   };
 

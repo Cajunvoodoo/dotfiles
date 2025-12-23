@@ -13,7 +13,7 @@
       noto-fonts-cjk-sans
       noto-fonts-cjk-serif
       siji
-      ubuntu_font_family
+      ubuntu-classic
       julia-mono
       (callPackage ../../fonts/berkeley-mono.nix {})
     ];

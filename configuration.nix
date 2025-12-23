@@ -118,7 +118,7 @@ in {
 
   # networking.hostName = "cajun"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-  networking.wireguard.enable = true;
+  networking.wireguard.enable = false;
 
   # required for MagicDNS to work
   services.resolved.enable = true;
@@ -236,7 +236,7 @@ in {
       minigalaxy
       lutris # GoG Games
 
-      moar # better pager
+      moor # better pager (previously moar)
       procs # better ps
 
       pavucontrol # Audio control (I hate linux)
@@ -257,11 +257,8 @@ in {
       tailscale
       openvpn
 
-      wgnord
-
       pijul
 
-      # quartus-prime-lite # For EECE course, god save me
       obsidian
 
       openssl
@@ -289,31 +286,6 @@ in {
   # };
 
   # programs.openvpn3.enable = true;
-
-  systemd.timers."wallpaper-tool" = {
-    wantedBy = ["timers.target"];
-    timerConfig = {
-      OnCalendar = "*-*-1 00:00:00";
-      AccuracySec = "1h";
-      Persistent = true;
-      Unit = "wallpaper-tool.service";
-    };
-  };
-
-  systemd.services."wallpaper-tool" = {
-    script = ''
-      set -eu
-      ${inputs.cajun-wallpaper-tool}/bin/cajun-kriegs-wallpaper cajun
-      ${pkgs.feh}/bin/feh --bg-scale ${config.users.users.cajun.home}/Pictures/wallpaper.jpg
-    '';
-
-    serviceConfig = {
-      Type = "oneshot";
-      User = "cajun";
-      Group = "cajun";
-      ProtectHome = "off";
-    };
-  };
 
   # Dynamic loader assistance for pre-build binaries
   programs.nix-ld = {
@@ -371,6 +343,7 @@ in {
     })
 
     (callPackage ./binaryninja.nix {python = python3;})
+    (callPackage ./ida.nix {})
 
     # (callPackage ./binaryninja {
     #   #binary-ninja-path = config.age.secrets."binary-ninja.tar.gz".file;
@@ -380,6 +353,7 @@ in {
     # }))
     #
     steam-run
+    freetype
     wireshark
     # shit that doesn't work on nixos? Probably need to sink a few hours here
     # cloudflare-warp
@@ -413,16 +387,21 @@ in {
     #haskell.packages.ghc92.ghc
     wireguard-ui
     wireguard-tools
+
+    # Games
+    vintagestory
+    beyond-all-reason
   ];
 
   virtualisation.spiceUSBRedirection.enable = true;
   # virtualisation.vmware.host.enable = true;
 
-  programs.ssh = {
-    startAgent = true;
-    extraConfig = ''
-    '';
-  };
+  # programs.ssh = {
+  #   startAgent = true;
+  #   extraConfig = ''
+  #   '';
+  # };
+
   # security.wrappers.spice-client-glib-usb-acl-helper.source = "${pkgs.spice-gtk}/bin/spice-client-glib-usb-acl-helper";
   # TODO: move symlinks like graalvm to dedicated file
   # environment.etc."jdks/graalvm11-ce".source = "${pkgs.graalvm11-ce}";

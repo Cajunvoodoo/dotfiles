@@ -90,7 +90,8 @@ myKeybindings conf@XConfig {XMonad.modMask = modm} =
     [ -- key "Terminal"      (modm .|. shiftMask  , xK_Return  ) $ spawn (XMonad.terminal conf)
     -- , key "Lock screen"   (modm .|. controlMask, xK_l       ) $ spawn screenLocker
       -- key "Emacsclient" (modm, xK_n) $ spawn "ec"
-      key "Network Manager (dmenu)" (modm, xK_n) $ spawn "networkmanager_dmenu"
+      key "dmenu" (modm, xK_p) $ spawn "dmenu_run -i"
+    , key "Network Manager (dmenu)" (modm, xK_n) $ spawn "networkmanager_dmenu -i"
     , key "Emacs Everywhere"    (modm, xK_grave) $ spawn "emacsclient --eval '(emacs-everywhere)'"
     ] ^++^
   keySet "Layouts"

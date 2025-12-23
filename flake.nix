@@ -83,16 +83,26 @@
               allowUnfree = true;
               packageOverrides = pkgs: {
                 # "package" = pkgs."package".overrideAttrs (attrs: {...})
+                intel-vaapi-driver = pkgs.intel-vaapi-driver.override { enableHybridCodec = true; };
               };
+
+              permittedInsecurePackages = [
+                "dotnet-runtime-wrapped-7.0.20"
+                "dotnet-runtime-7.0.20"
+              ];
             };
             overlays = [
               inputs.emacs-overlay.overlay # breaks doom on 30.??
             ];
           };
-          specialArgs = {inherit inputs;};
+          specialArgs = {
+            inherit inputs;
+            enableNvidia = true;
+          };
           # extraSpecialArgs = {inherit inputs;};
           modules = [
             ./configuration.nix
+            ./power.nix
             # inputs.nixos-hardware.nixosModules.system76-gaze18
             # agenix
             # agenix.nixosModules.default

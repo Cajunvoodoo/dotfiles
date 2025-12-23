@@ -2,7 +2,7 @@
   pkgs,
   inputs,
   ...
-}: {
+}: rec {
   imports = [
     #./textEditors/neovim.nix
     #./textEditors/emacs/main.nix
@@ -33,6 +33,53 @@
       package = pkgs.adwaita-icon-theme;
     };
   };
+
+  systemd.user.timers."wallpaper-tool" = {
+    Unit = {
+      Description = "Pull new wallpaper from kriegs.net.";
+    };
+
+    Timer = {
+      # OnCalendar = "*-*-1 00:00:00";
+      OnBootSec="2min";
+      OnCalendar = "daily";
+      AccuracySec = "1h";
+      Persistent = true;
+      Unit = "wallpaper-tool.service";
+    };
+
+    Install = {
+      WantedBy = [ "wallpaper-tool.service" ];
+    };
+  };
+
+  systemd.user.services."wallpaper-tool" = {
+    Unit = {
+      Description = "Pull new wallpaper from kriegs.net.";
+    };
+
+    Install = {
+      WantedBy = [ "timers.target" ];
+    };
+    Service = {
+      Restart = "on-failure";
+      RestartSec = "10s";
+      ExecStart = "${pkgs.writeShellScript "pull-kriegs-wallpaper" ''
+        set -eu
+        export DISPLAY=":0"
+        ${pkgs.xorg.xhost}/bin/xhost +local:
+        ${inputs.cajun-wallpaper-tool.packages.${pkgs.system}.default}/bin/cajun-kriegs-wallpaper cajun
+        ${pkgs.feh}/bin/feh --bg-scale ${home.homeDirectory}/Pictures/wallpaper.jpg
+      ''}";
+    };
+
+    # serviceConfig = {
+    #   Type = "oneshot";
+    #   User = "cajun";
+    #   ProtectHome = "off";
+    # };
+  };
+
 
   #  home.file = {
   #    eww = {

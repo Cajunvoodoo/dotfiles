@@ -8,20 +8,23 @@
   glib,
   gtk3,
   lib,
-  libdrm,
   libGL,
+  libdrm,
   libkrb5,
-  libsecret,
   libsForQt5,
+  libsecret,
   libunwind,
   libxkbcommon,
   makeWrapper,
   openssl,
   stdenv,
+  unzip,
   xorg,
   zlib,
 }: let
-  idaPath = /nix/store/s9gq70w56355yrg33054g97zscr3r64i-ida-pro_91_x64linux.run;
+  idaPath = /nix/store/pdfnr4ni7ajqcm1ylmg2cj9z0sylik8r-ida.zip;
+  idaRun = "ida-pro_91_x64linux.run";
+  idaPatch = "kg_patch/linux original + patched/patched/libida.so";
 in
 stdenv.mkDerivation rec {
   pname = "ida-pro";
@@ -32,18 +35,18 @@ stdenv.mkDerivation rec {
     then idaPath
     else
       builtins.error ''
-        please download and run `nix-store --add-fixed sha256 ~/Downloads/ida_pro_crack/ida-pro_91_x64linux.run`
-        with and to run this flake with --impure
+        please download and run `nix-store --add-fixed sha256 ~/Downloads/ida_pro_crack/ida.zip`
+        and to run this flake with --impure
       '';
 
   nativeBuildInputs = [
+    unzip
     makeWrapper
     autoPatchelfHook
     libsForQt5.wrapQtAppsHook
   ];
 
-  # We just get a runfile in $src, so no need to unpack it.
-  dontUnpack = true;
+  dontUnpack = false;
 
   # Add everything to the RPATH, in case IDA decides to dlopen things.
   runtimeDependencies = [
@@ -96,11 +99,16 @@ stdenv.mkDerivation rec {
 
     # Invoke the installer with the dynamic loader directly, avoiding the need
     # to copy it to fix permissions and patch the executable.
-    $(cat $NIX_CC/nix-support/dynamic-linker) $src \
+    ls -lah
+    ldd ${idaRun}
+    $(cat $NIX_CC/nix-support/dynamic-linker) $(pwd)/${idaRun} \
       --mode unattended --prefix $IDADIR
 
     # Copy the exported libraries to the output.
-    cp $IDADIR/libida.so $out/lib
+    cp "${idaPatch}" $out/lib/
+    cp "${idaPatch}" $out/opt/
+    sha256sum $out/lib/libida.so
+    # cp $IDADIR/libida.so $out/lib
 
     # Some libraries come with the installer.
     addAutoPatchelfSearchPath $IDADIR
@@ -113,7 +121,7 @@ stdenv.mkDerivation rec {
 
     # runtimeDependencies don't get added to non-executables, and openssl is needed
     #  for cloud decompilation
-    patchelf --add-needed libcrypto.so $IDADIR/libida.so
+    # patchelf --add-needed libcrypto.so $IDADIR/libida.so
 
     mv $out/.local/share $out
     rm -r $out/.local

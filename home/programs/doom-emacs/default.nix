@@ -60,8 +60,8 @@
     libtool
 
     # emacsPackages.agda-input
-    emacsPackages.agda2-mode
-    emacsPackages.agda-editor-tactics
+    emacs.pkgs.agda2-mode
+    emacs.pkgs.agda-editor-tactics
 
     ## Doom dependencies
     (ripgrep.override {withPCRE2 = true;})
@@ -120,7 +120,7 @@
     # eaf
     wmctrl
     fd
-    aria
+    aria2
   ];
 
   fonts.fontconfig.enable = true;
