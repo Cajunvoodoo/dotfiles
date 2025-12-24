@@ -3,10 +3,11 @@
   pkgs,
   specialArgs,
   ...
-}: let
+}:
+let
   openCalendar = "${pkgs.xfce.orage}/bin/orage";
 
-  hdmiBar = pkgs.callPackage ./bar.nix {};
+  hdmiBar = pkgs.callPackage ./bar.nix { };
 
   laptopBar = pkgs.callPackage ./bar.nix {
     font0 = 10;
@@ -17,7 +18,7 @@
     font5 = 10;
   };
 
-  mainBar = laptopBar; #if hardware.video.hidpi.enable then hdmiBar else laptopBar;
+  mainBar = laptopBar; # if hardware.video.hidpi.enable then hdmiBar else laptopBar;
 
   openGithub = "${pkgs.firefox}/bin/firefox -new-tab github.com/notifications";
 
@@ -34,11 +35,11 @@
   mods1 = builtins.readFile ./modules.ini;
   mods2 = builtins.readFile ./user_modules.ini;
 
-  bluetoothScript = pkgs.callPackage ./scripts/bluetooth.nix {};
-  klsScript = pkgs.callPackage ../../scripts/keyboard-layout-switch.nix {inherit pkgs;};
-  monitorScript = pkgs.callPackage ./scripts/monitor.nix {};
-  mprisScript = pkgs.callPackage ./scripts/mpris.nix {};
-  networkScript = pkgs.callPackage ./scripts/network.nix {};
+  bluetoothScript = pkgs.callPackage ./scripts/bluetooth.nix { };
+  klsScript = pkgs.callPackage ../../scripts/keyboard-layout-switch.nix { inherit pkgs; };
+  monitorScript = pkgs.callPackage ./scripts/monitor.nix { };
+  mprisScript = pkgs.callPackage ./scripts/mpris.nix { };
+  networkScript = pkgs.callPackage ./scripts/network.nix { };
 
   bctl = ''
     [module/bctl]
@@ -85,7 +86,8 @@
   '';
 
   customMods = mainBar + bctl + cal + github + mpris + xmonad;
-in {
+in
+{
   home.packages = with pkgs; [
     #font-awesome          # awesome fonts
     material-design-icons # fonts with glyphs

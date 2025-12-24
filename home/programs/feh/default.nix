@@ -3,7 +3,8 @@
   inputs,
   config,
   ...
-}: {
+}:
+{
   programs.feh = {
     enable = true;
   };

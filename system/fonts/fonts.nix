@@ -1,4 +1,5 @@
-{pkgs, ...}: {
+{ pkgs, ... }:
+{
   fonts = {
     enableDefaultPackages = true;
     packages = with pkgs; [
@@ -15,13 +16,17 @@
       siji
       ubuntu-classic
       julia-mono
-      (callPackage ../../fonts/berkeley-mono.nix {})
+      (callPackage ../../fonts/berkeley-mono.nix { })
     ];
 
     fontconfig = {
       enable = true;
       defaultFonts = {
-        monospace = ["TX-02" "JuliaMono" "Fira Code"];
+        monospace = [
+          "TX-02"
+          "JuliaMono"
+          "Fira Code"
+        ];
       };
       # localConf =
       #   builtins.writeFile "fonts.xml"

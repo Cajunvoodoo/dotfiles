@@ -3,7 +3,8 @@
   lib,
   pkgs,
   ...
-}: {
+}:
+{
   # Xmonad config
   services = {
     gnome.gnome-keyring.enable = true;
@@ -11,7 +12,7 @@
 
     dbus = {
       enable = true;
-      packages = [pkgs.dconf];
+      packages = [ pkgs.dconf ];
     };
 
     displayManager = {

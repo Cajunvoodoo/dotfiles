@@ -3,7 +3,7 @@
   requireFile,
   stdenvNoCC,
   unzip,
-  # , variant ? "ligatureson-0variant1-7variant0"
+# , variant ? "ligatureson-0variant1-7variant0"
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "berkeley-mono";

@@ -8,12 +8,14 @@
   pkgs,
   lib,
   ...
-}: let
+}:
+let
   # nix-gaming = import (builtins.fetchTarball "https://github.com/fufexan/nix-gaming/archive/master.tar.gz");
   # nh = import (builtins.fetchTarball "https://github.com/viperML/nh/archive/master.tar.gz");
   # nixd = import (builtins.fetchTarball "https://github.com/nix-community/nixd/archive/refs/tags/2.0.2.tar.gz");
   # xmonad-config = (import /home/cajun/Projects/Haskell/xmonad-flake).nixosModules;
-in {
+in
+{
   imports = [
     #include system configuration, which does not rely on home-manager
     ./system/system.nix
@@ -43,12 +45,16 @@ in {
   nix = {
     optimise = {
       automatic = true;
-      dates = ["01:00"];
+      dates = [ "01:00" ];
     };
     settings = {
       auto-optimise-store = true;
-      experimental-features = ["nix-command" "flakes" "ca-derivations"];
-      trusted-users = ["@wheel"];
+      experimental-features = [
+        "nix-command"
+        "flakes"
+        "ca-derivations"
+      ];
+      trusted-users = [ "@wheel" ];
       substituters = [
         "https://cache.nixos.org/"
         # "https://cache.ners.ch/haskell"
@@ -88,6 +94,7 @@ in {
 
   # Use the latest kernel version
   boot.kernelPackages = pkgs.linuxPackages_latest;
+  hardware.xpadneo.enable = true;
 
   # Deal with the consequences of using the latest kernel
   # boot.crashDump.enable = true;
@@ -113,8 +120,10 @@ in {
   };
 
   # Enable swap on luks
-  boot.initrd.luks.devices."luks-d89b562b-2f43-4f4e-b811-f712bec9c992".device = "/dev/disk/by-uuid/d89b562b-2f43-4f4e-b811-f712bec9c992";
-  boot.initrd.luks.devices."luks-d89b562b-2f43-4f4e-b811-f712bec9c992".keyFile = "/crypto_keyfile.bin";
+  boot.initrd.luks.devices."luks-d89b562b-2f43-4f4e-b811-f712bec9c992".device =
+    "/dev/disk/by-uuid/d89b562b-2f43-4f4e-b811-f712bec9c992";
+  boot.initrd.luks.devices."luks-d89b562b-2f43-4f4e-b811-f712bec9c992".keyFile =
+    "/crypto_keyfile.bin";
 
   # networking.hostName = "cajun"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -134,7 +143,7 @@ in {
     enable = true;
     settings = {
       PasswordAuthentication = false;
-      AllowUsers = ["cajun"];
+      AllowUsers = [ "cajun" ];
     };
   };
 
@@ -165,7 +174,10 @@ in {
 
   programs.dconf.enable = true;
   programs.fish.enable = true;
-  environment.shells = [pkgs.bashInteractive pkgs.fish];
+  environment.shells = [
+    pkgs.bashInteractive
+    pkgs.fish
+  ];
 
   # Enable CUPS to print documents.
   services.printing.enable = false;
@@ -204,7 +216,12 @@ in {
   users.users.cajun = {
     isNormalUser = true;
     description = "cajun";
-    extraGroups = ["networkmanager" "wheel" "video" "xrdp"];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "video"
+      "xrdp"
+    ];
     shell = pkgs.fish;
 
     openssh.authorizedKeys.keys = [
@@ -342,8 +359,8 @@ in {
       #rcu-tar-path = config.age.secrets."rcu.tar.gz".path;
     })
 
-    (callPackage ./binaryninja.nix {python = python3;})
-    (callPackage ./ida.nix {})
+    (callPackage ./binaryninja.nix { python = python3; })
+    (callPackage ./ida.nix { })
 
     # (callPackage ./binaryninja {
     #   #binary-ninja-path = config.age.secrets."binary-ninja.tar.gz".file;

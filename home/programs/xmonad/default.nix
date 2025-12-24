@@ -3,7 +3,8 @@
   config,
   inputs,
   ...
-}: let
+}:
+let
   extra = ''
     set +x
     ${pkgs.util-linux}/bin/setterm -blank 0 -powersave off -powerdown 0
@@ -16,7 +17,8 @@
     ${pkgs.networkmanagerapplet}/bin/nm-applet --sm-disable --indicator &
   '';
   #TODO: add xcape to the above
-in {
+in
+{
   home.packages = with pkgs; [
     dialog # Dialog boxes on the terminal (to show key bindings)
     networkmanager_dmenu # networkmanager on dmenu
@@ -61,8 +63,8 @@ in {
     windowManager.xmonad = {
       enable = true;
       enableContribAndExtras = true;
-      extraPackages = hp:
-        with hp; [
+      extraPackages =
+        hp: with hp; [
           aeson
           async
           bytestring

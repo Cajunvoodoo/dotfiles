@@ -2,7 +2,8 @@
   inputs,
   config,
   ...
-}: {
+}:
+{
   # imports =
   #   [
   #     <agenix/modules/age.nix>

@@ -1,6 +1,7 @@
-{config, ...}: {
+{ config, ... }:
+{
   networking.firewall = {
-    allowedUDPPorts = [51806];
+    allowedUDPPorts = [ 51806 ];
   };
 
   # Enable WireGuard
@@ -14,7 +15,7 @@
       # privateKey = "2IbLDiwZYK2OU2qb/6Otgz37TD24djfG+BQmQ/afY24=";
       # privateKey = "OG1eD6UibGzR/XY0ehiJbaH+QgYZzt2KgaJrCdJ35lE=";
       privateKey = "qB7TsJMZVkdLh2zTf1C+5SlH8t18zFI/E9DCmeevhHo=";
-      ips = ["172.16.8.9/24"];
+      ips = [ "172.16.8.9/24" ];
 
       peers = [
         #   # CPTC VPN

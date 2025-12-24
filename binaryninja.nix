@@ -7,7 +7,8 @@
   callPackage,
   fetchurl,
   python,
-}: let
+}:
+let
 
   # libxml2_13 = pkgs.libxml2.overrideAttrs rec {
   #   version = "2.13.8";
@@ -16,7 +17,8 @@
   #     hash = "sha256-J3KUyzMRmrcbK8gfL0Rem8lDW4k60VuyzSsOhZoO6Eo=";
   #   };
   # };
-  binaryNinja = with pkgs;
+  binaryNinja =
+    with pkgs;
     stdenv.mkDerivation rec {
       version = "5.1.8104";
       pname = "binary-ninja";
@@ -120,70 +122,71 @@
         description = "Reverse Engineering in Style";
         platforms = platforms.linux;
         license = licenses.unfree;
-        sourceProvenance = with sourceTypes; [binaryNativeCode];
+        sourceProvenance = with sourceTypes; [ binaryNativeCode ];
       };
     };
   myPython = python;
 in
-  buildFHSEnv {
-    name = "binaryninja";
-    targetPkgs = pkgs:
-      with pkgs; [
-        dbus
-        fontconfig
-        freetype
-        libGL
-        # libxml2_13
-        libxml2
-        libxmlxx
-        libxkbcommon
-        # python311
-        (myPython.withPackages (ps:
-          with ps; [
-            pypresence
-            z3-solver
-            frida-python
-            frida-tools
-            # angr # marked as broken 3:
-            # Sidekick-related dependencies
-            requests
-            pygments
-            networkx
-            intervaltree
-            numpy
-            torch
-            scikit-learn
-            (callPackage ./pyjarowinkler.nix {python = myPython;})
-            markdown
-            watchdog
-            pydantic
-            arrow
-            jsonschema
-            accelerate
-            transformers
-            tiktoken
-            (callPackage ./markdown-it-py.nix {python = myPython;})
-          ]))
-        # frida-tools
-        z3
+buildFHSEnv {
+  name = "binaryninja";
+  targetPkgs =
+    pkgs: with pkgs; [
+      dbus
+      fontconfig
+      freetype
+      libGL
+      # libxml2_13
+      libxml2
+      libxmlxx
+      libxkbcommon
+      # python311
+      (myPython.withPackages (
+        ps: with ps; [
+          pypresence
+          z3-solver
+          frida-python
+          frida-tools
+          # angr # marked as broken 3:
+          # Sidekick-related dependencies
+          requests
+          pygments
+          networkx
+          intervaltree
+          numpy
+          torch
+          scikit-learn
+          (callPackage ./pyjarowinkler.nix { python = myPython; })
+          markdown
+          watchdog
+          pydantic
+          arrow
+          jsonschema
+          accelerate
+          transformers
+          tiktoken
+          (callPackage ./markdown-it-py.nix { python = myPython; })
+        ]
+      ))
+      # frida-tools
+      z3
 
-        xorg.libX11
-        xorg.libxcb
-        xorg.xcbutilimage
-        xorg.xcbutilkeysyms
-        xorg.xcbutilrenderutil
-        xorg.xcbutilwm
-        wayland
-        zlib
-        gdb
-      ];
-    runScript = writeScript "binaryninja.sh" ''
-      set -e
-      exec "${binaryNinja}/bin/binaryninja"
-      # exec "/opt/binaryninja/binaryninja"
-    '';
-    meta = {
-      description = "BinaryNinja";
-      platforms = ["x86_64-linux"];
-    };
-  }
+      xorg.libX11
+      xorg.libxcb
+      xorg.xcbutilimage
+      xorg.xcbutilkeysyms
+      xorg.xcbutilrenderutil
+      xorg.xcbutilwm
+      wayland
+      zlib
+      gdb
+    ];
+  runScript = writeScript "binaryninja.sh" ''
+    set -e
+    exec "${binaryNinja}/bin/binaryninja"
+    # exec "/opt/binaryninja/binaryninja"
+  '';
+  meta = {
+    description = "BinaryNinja";
+    platforms = [ "x86_64-linux" ];
+  };
+}

@@ -1,4 +1,5 @@
-{...}: {
+{ ... }:
+{
   imports = [
     # Utility
     # ./audacity/default.nix

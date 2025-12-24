@@ -3,7 +3,8 @@
   pkgs,
   lib,
   ...
-}: let
+}:
+let
   fzf = {
     name = "fzf";
     src = pkgs.fetchFromGitHub {
@@ -22,7 +23,8 @@
       sha256 = "QQtsgf6sQwb0I92I8LQGhkLEZlloURDiOa+oBgnphd0=";
     };
   };
-in {
+in
+{
   #import the fish dependencies
   imports = [
     ./fd/default.nix

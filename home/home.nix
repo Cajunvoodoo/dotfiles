@@ -2,7 +2,8 @@
   pkgs,
   inputs,
   ...
-}: rec {
+}:
+rec {
   imports = [
     #./textEditors/neovim.nix
     #./textEditors/emacs/main.nix
@@ -15,7 +16,9 @@
 
   xdg.userDirs.enable = true;
   home.homeDirectory = "/home/cajun";
-  home = {stateVersion = "23.05";};
+  home = {
+    stateVersion = "23.05";
+  };
 
   fonts.fontconfig = {
     enable = true;
@@ -41,7 +44,7 @@
 
     Timer = {
       # OnCalendar = "*-*-1 00:00:00";
-      OnBootSec="2min";
+      OnBootSec = "2min";
       OnCalendar = "daily";
       AccuracySec = "1h";
       Persistent = true;
@@ -79,7 +82,6 @@
     #   ProtectHome = "off";
     # };
   };
-
 
   #  home.file = {
   #    eww = {

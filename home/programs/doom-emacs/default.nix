@@ -3,7 +3,8 @@
   lib,
   config,
   ...
-}: {
+}:
+{
   #for emacs-unstable
   #nixpkgs.overlays = [
   #(import (builtins.fetchTarball {
@@ -38,7 +39,7 @@
   home.packages = with pkgs; [
     (writeShellApplication {
       name = "ec";
-      runtimeInputs = [emacs];
+      runtimeInputs = [ emacs ];
 
       text = ''
         emacsclient -c
@@ -64,7 +65,7 @@
     emacs.pkgs.agda-editor-tactics
 
     ## Doom dependencies
-    (ripgrep.override {withPCRE2 = true;})
+    (ripgrep.override { withPCRE2 = true; })
     gnutls
 
     # Performance booster
@@ -81,7 +82,13 @@
 
     ## Module dependencies
     # :checkers spell
-    (aspellWithDicts (ds: with ds; [en en-computers en-science]))
+    (aspellWithDicts (
+      ds: with ds; [
+        en
+        en-computers
+        en-science
+      ]
+    ))
     # :tools editorconfig
     editorconfig-core-c
     # :tools lookup & :lang org +roam
@@ -126,7 +133,7 @@
   fonts.fontconfig.enable = true;
   # Install doom emacs
   home.activation = {
-    installDoomEmacs = lib.hm.dag.entryAfter ["installPhase"] ''
+    installDoomEmacs = lib.hm.dag.entryAfter [ "installPhase" ] ''
       if [ ! -d "${config.xdg.configHome}/emacs" ]; then
         ${pkgs.git}/bin/git clone --depth=1 --single-branch "https://github.com/doomemacs/doomemacs" "${config.xdg.configHome}/emacs"
         GIT_SSH_COMMAND = ${pkgs.openssh}/bin/ssh ${pkgs.git}/bin/git  clone "git@github.com:Cajunvooodoo/Doom-Emacs-Config.git" "${config.xdg.configHome}/doom"

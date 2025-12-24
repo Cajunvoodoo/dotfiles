@@ -5,7 +5,8 @@
   font3 ? 28,
   font4 ? 7,
   font5 ? 16,
-}: let
+}:
+let
   bar = ''
     [bar/main]
     monitor = eDP-1
@@ -73,4 +74,4 @@
     enable-ipc = true
   '';
 in
-  bar + top + bottom
+bar + top + bottom

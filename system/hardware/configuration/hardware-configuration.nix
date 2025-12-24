@@ -7,22 +7,31 @@
   pkgs,
   modulesPath,
   ...
-}: {
+}:
+{
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
 
-  boot.initrd.availableKernelModules = ["xhci_pci" "ahci" "nvme" "usb_storage" "sd_mod" "sdhci_pci"];
-  boot.initrd.kernelModules = [];
-  boot.kernelModules = ["kvm-intel"];
-  boot.extraModulePackages = [];
+  boot.initrd.availableKernelModules = [
+    "xhci_pci"
+    "ahci"
+    "nvme"
+    "usb_storage"
+    "sd_mod"
+    "sdhci_pci"
+  ];
+  boot.initrd.kernelModules = [ ];
+  boot.kernelModules = [ "kvm-intel" ];
+  boot.extraModulePackages = [ ];
 
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/2fa06ea0-f317-4434-9b28-187098021660";
     fsType = "ext4";
   };
 
-  boot.initrd.luks.devices."luks-4c711df3-f2a6-437a-9fe2-1bd1fa3600df".device = "/dev/disk/by-uuid/4c711df3-f2a6-437a-9fe2-1bd1fa3600df";
+  boot.initrd.luks.devices."luks-4c711df3-f2a6-437a-9fe2-1bd1fa3600df".device =
+    "/dev/disk/by-uuid/4c711df3-f2a6-437a-9fe2-1bd1fa3600df";
 
   fileSystems."/boot" = {
     device = "/dev/disk/by-uuid/B818-3D45";
@@ -30,7 +39,7 @@
   };
 
   swapDevices = [
-    {device = "/dev/disk/by-uuid/58d035e8-02ec-4405-a09a-15b05a230d17";}
+    { device = "/dev/disk/by-uuid/58d035e8-02ec-4405-a09a-15b05a230d17"; }
   ];
 
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
