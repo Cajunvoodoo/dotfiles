@@ -92,9 +92,18 @@ in
     };
   };
 
-  # Use the latest kernel version
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  # Use the latest kernel version.
+  # boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot = {
+    kernelPackages = pkgs.linuxPackages_latest;
+    extraModulePackages = with config.boot.kernelPackages; [ xpadneo ];
+    extraModprobeConfig = ''
+      options bluetooth disable_ertm=Y
+    '';
+  };
+  # Support bluetooth xbox controller.
   hardware.xpadneo.enable = true;
+  hardware.steam-hardware.enable = true;
 
   # Deal with the consequences of using the latest kernel
   # boot.crashDump.enable = true;
@@ -343,7 +352,7 @@ in
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
-  environment.sessionVariables = rec {
+  environment.sessionVariables = {
     NIXD_FLAGS = "--inlay-hints=true --semantic-tokens=true";
   };
 

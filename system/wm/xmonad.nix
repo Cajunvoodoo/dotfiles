@@ -63,10 +63,16 @@
 
   hardware.bluetooth = {
     enable = true;
+    powerOnBoot = true;
     settings = {
       General = {
-        Enable = "Source,Sink,Media,Socket";
-        Disable = "Handsfree,Headset";
+        #experimental = true; # show battery
+        # Enable = "Source,Sink,Media,Socket";
+        # Disable = "Handsfree,Headset";
+        Privacy = "device";
+        JustWorksRepairing = "always";
+        Class = "0x000100";
+        FastConnectable = "true";
       };
     };
   };

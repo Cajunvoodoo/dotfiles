@@ -22,6 +22,8 @@ import XMonad.Util.Run
 import XMonad.Layout.Magnifier
 import XMonad.Layout.ThreeColumns
 import XMonad.Layout.MultiToggle.Instances
+import XMonad.Layout.NoBorders
+import XMonad.Layout.Fullscreen
 import qualified XMonad.Layout.MultiToggle as MT
 import qualified XMonad.StackSet as W
 
@@ -139,7 +141,7 @@ doFloat :: ManageHook
 doFloat = ask >>= \w -> doF . W.float w . snd =<< liftX (floatLocation w)
 -}
 
-myLayout = avoidStrutsOn [U] (tiled ||| Mirror tiled ||| Full ||| threeCol)
+myLayout = avoidStrutsOn [U] (tiled ||| Mirror tiled ||| fullscreenFull (smartBorders (avoidStrutsOn [U] Full)) ||| threeCol)
   where
     threeCol = magnifiercz' 1.3 $ ThreeColMid nmaster delta ratio
     tiled    = Tall nmaster delta ratio
