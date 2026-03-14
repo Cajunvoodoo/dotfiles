@@ -1,7 +1,11 @@
 { pkgs, ... }:
+let
+  virtEnable = false; # Disabled for now.
+in
 {
+  virtualisation.spiceUSBRedirection.enable = virtEnable;
   virtualisation.libvirtd = {
-    enable = true;
+    enable = virtEnable;
     allowedBridges = [
       # "wlp0s20f3"
       # "virbr0"
@@ -16,7 +20,6 @@
 
   users.users.cajun.extraGroups = [ "libvirtd" ];
 
-  # TODO: move this elsewhere
   # FIXME: is a network bridge even needed?
   # networking.bridges = {
   #   "br0" = {
