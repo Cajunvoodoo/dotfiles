@@ -19,4 +19,10 @@
     # Music
     ./music/music.nix
   ];
+
+  services.screen-locker = {
+    enable = true;
+    xautolock.enable = true;
+  };
+  services.betterlockscreen.enable = true;
 }

@@ -44,7 +44,7 @@ rec {
 
     Timer = {
       # OnCalendar = "*-*-1 00:00:00";
-      OnBootSec = "2min";
+      # OnBootSec = "2min";
       OnCalendar = "daily";
       AccuracySec = "1h";
       Persistent = true;
@@ -59,11 +59,16 @@ rec {
   systemd.user.services."wallpaper-tool" = {
     Unit = {
       Description = "Pull new wallpaper from kriegs.net.";
+      After = [
+        "network-online.target"
+        "hm-graphical-session.target"
+      ]; # REVIEW: Does this fix the error about :0 not being found in the journalctl logs?
     };
 
     Install = {
       WantedBy = [ "timers.target" ];
     };
+
     Service = {
       Restart = "on-failure";
       RestartSec = "10s";
@@ -71,7 +76,9 @@ rec {
         set -eu
         export DISPLAY=":0"
         ${pkgs.xorg.xhost}/bin/xhost +local:
-        ${inputs.cajun-wallpaper-tool.packages.${pkgs.system}.default}/bin/cajun-kriegs-wallpaper cajun
+        ${
+          inputs.cajun-wallpaper-tool.packages.${pkgs.stdenv.hostPlatform.system}.default
+        }/bin/cajun-kriegs-wallpaper cajun
         ${pkgs.feh}/bin/feh --bg-scale ${home.homeDirectory}/Pictures/wallpaper.jpg
       ''}";
     };

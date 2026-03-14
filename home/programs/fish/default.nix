@@ -73,6 +73,8 @@ in
 
       abbr --add shell nix-shell -p
 
+      abbr --add ssht ssh -S none
+
       abbr --set-cursor=! --add logs "journalctl --since '! minutes ago' | moar"
 
       # Mutli-cd, from the fish documentation.

@@ -17,6 +17,7 @@ let
   #     hash = "sha256-J3KUyzMRmrcbK8gfL0Rem8lDW4k60VuyzSsOhZoO6Eo=";
   #   };
   # };
+  binjaPath = /nix/store/7j6xpnfhislqzr9wgrwpadbbxm28r6jp-binaryninja_linux_dev_personal.zip;
   binaryNinja =
     with pkgs;
     stdenv.mkDerivation rec {
@@ -25,7 +26,13 @@ let
       # src = /nix/store/a0hgfba2ppclbvshv1rwgjraikspa17q-binary-linux-personal.zip;
 
       # src = /nix/store/jqxdryfvxg9picz380wdkpwf9w3vi4jd-binaryninja_linux_dev_personal.zip; # /nix/store/zkcalrkagpxrrrf6bf40k0dp3ad21vc0-binaryninja_personal_linux.zip;
-      src = /nix/store/7j6xpnfhislqzr9wgrwpadbbxm28r6jp-binaryninja_linux_dev_personal.zip;
+      src =
+        if builtins.pathExists binjaPath then
+          binjaPath
+        else
+          builtins.error ''
+            Please download and run `nix-store --add-fixed sha256 ~/Downloads/binaryninja_linux_dev_personal.zip` and to run this flake with --impure.
+          '';
 
       # desktopItems = [
       #   (makeDesktopItem {

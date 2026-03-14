@@ -9,7 +9,7 @@
   };
 
   # Adds a udev rule allowing users in the video group to modify backlight
-  programs.light.enable = true;
+  # programs.light.enable = true;
 
   # Disable laptop's camera, which hogs battery/power
   # services.udev.extraRules = ''

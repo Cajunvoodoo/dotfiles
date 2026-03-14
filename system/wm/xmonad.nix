@@ -38,8 +38,8 @@
       autoRepeatDelay = 250; # 250ms is roughly equal to the shortest Windows delay
 
       videoDrivers = [
-        "modesetting" # Intel iGPU, without this nvidia is used always; "amd" if iGPU is AMD
         "nvidia"
+        "modesetting" # Intel iGPU, without this nvidia is used always; "amd" if iGPU is AMD
       ];
 
       serverLayoutSection = ''
@@ -91,8 +91,8 @@
     };
     # open = true;
     open = false;
-    nvidiaSettings = false;
-    package = config.boot.kernelPackages.nvidiaPackages.beta;
+    nvidiaSettings = true;
+    # package = config.boot.kernelPackages.nvidiaPackages.beta;
     # package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
     #   version = "570.144";
     #   sha256_64bit = "sha256-wLjX7PLiC4N2dnS6uP7k0TI9xVWAJ02Ok0Y16JVfO+Y=";

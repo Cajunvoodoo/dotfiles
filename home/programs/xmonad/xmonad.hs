@@ -141,7 +141,7 @@ doFloat :: ManageHook
 doFloat = ask >>= \w -> doF . W.float w . snd =<< liftX (floatLocation w)
 -}
 
-myLayout = avoidStrutsOn [U] (tiled ||| Mirror tiled ||| fullscreenFull (smartBorders (avoidStrutsOn [U] Full)) ||| threeCol)
+myLayout = avoidStrutsOn [U] (fullscreenFull (smartBorders (avoidStrutsOn [U] Full)) ||| tiled ||| Mirror tiled ||| threeCol)
   where
     threeCol = magnifiercz' 1.3 $ ThreeColMid nmaster delta ratio
     tiled    = Tall nmaster delta ratio

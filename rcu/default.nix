@@ -8,7 +8,7 @@
   ...
 }:
 let
-  rcuPath = /nix/store/whsc5x7qgv4c2k4473snrklcqrjhllgl-rcu-d2024.001q-fedora38.tar.gz;
+  rcuPath = /nix/store/ac3nspqhpfiysq0bqjfc5714cmd1m1af-rcu-4.0.33-fedora41.tar.gz;
   # NOTE: files can be found here: https://files.davisr.me/projects/rcu/download-59ck3sdT/develop/rcu-d2024.001q-fedora38.tar.gz
 in
 stdenv.mkDerivation rec {

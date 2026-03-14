@@ -23,7 +23,6 @@
         openssl_ciphers=DEFAULT@SECLEVEL=0
       '';
 
-      enable = false;
       userControlled.enable = true;
 
       secretsFile = config.age.secrets.nuwave.path;

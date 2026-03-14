@@ -136,7 +136,11 @@ in
 
   # networking.hostName = "cajun"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-  networking.wireguard.enable = false;
+  # networking.wg-quick.interfaces = {
+  #   wg0 = {
+  #     configFile = "/home/cajun/dotfiles/system/services/vpn/documents/creds/11/wireguard/11-eight.conf";
+  #   };
+  # };
 
   # required for MagicDNS to work
   services.resolved.enable = true;
@@ -248,12 +252,16 @@ in
 
       # TODO: after switching to a flake, use `github:viperML/nh` instead
       nix-output-monitor
-      busybox
-      toybox
+      binutils
+      net-tools
+      bintools
+      # busybox
+      # toybox
 
       units
 
       # vmware-workstation
+      sshfs
 
       # inputs.pwndbg-src
 
@@ -292,6 +300,10 @@ in
       magic-wormhole-rs
       ferium
       prismlauncher
+      deadlock-mod-manager
+
+      libreoffice
+      vlc
     ];
   };
 
@@ -318,17 +330,17 @@ in
     enable = true;
     libraries = with pkgs; [
       # Without these it silently fails
-      xorg.libXinerama
-      xorg.libXcursor
-      xorg.libXrender
-      xorg.libXScrnSaver
-      xorg.libXi
-      xorg.libSM
-      xorg.libICE
+      libXinerama
+      libXcursor
+      libXrender
+      libXScrnSaver
+      libXi
+      libSM
+      libICE
 
-      xorg.libXt
-      xorg.libXmu
-      xorg.libXft
+      libXt
+      libXmu
+      libXft
     ];
   };
 
