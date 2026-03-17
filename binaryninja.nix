@@ -44,7 +44,7 @@ let
       #   })
       # ];
 
-      nativeBuildInputs = with pkgs.xorg; [
+      nativeBuildInputs = with pkgs; [
         pkg-config
         autoPatchelfHook
         copyDesktopItems
@@ -103,9 +103,9 @@ let
         stdenv.cc.cc.lib
         unzip
         wayland
-        xorg.libXi
+        libXi
         libXcursor
-        xorg.libXrender
+        libXrender
       ];
 
       installPhase = ''
@@ -177,12 +177,12 @@ buildFHSEnv {
       # frida-tools
       z3
 
-      xorg.libX11
-      xorg.libxcb
-      xorg.xcbutilimage
-      xorg.xcbutilkeysyms
-      xorg.xcbutilrenderutil
-      xorg.xcbutilwm
+      libX11
+      libxcb
+      xcbutilimage
+      xcbutilkeysyms
+      xcbutilrenderutil
+      xcbutilwm
       wayland
       zlib
       gdb

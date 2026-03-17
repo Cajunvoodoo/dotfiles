@@ -88,7 +88,7 @@ in
     nixos.enable = true;
     man = {
       enable = true;
-      generateCaches = false; # SLOW
+      cache.enable = false; # SLOW
     };
   };
 

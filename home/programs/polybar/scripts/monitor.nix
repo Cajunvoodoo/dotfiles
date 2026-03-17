@@ -1,6 +1,6 @@
 { pkgs, ... }:
 let
-  xrandr = "${pkgs.xorg.xrandr}/bin/xrandr";
+  xrandr = "${pkgs.xrandr}/bin/xrandr";
 in
 pkgs.writeShellScriptBin "monitor" ''
   monitors=$(${xrandr} --listmonitors)

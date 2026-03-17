@@ -2,12 +2,12 @@
   services.picom = {
     enable = true;
     activeOpacity = 1.0;
-    inactiveOpacity = 0.92;
+    inactiveOpacity = 0.95;
     # backend = "xrender";
-    backend = "glx";
+    backend = "egl";
     fade = true;
     fadeDelta = 1;
-    opacityRules = [ "100:name *= 'i3lock'" ];
+    # opacityRules = [ "100:name *= 'i3lock'" ];
     shadow = true;
     shadowOpacity = 0.75;
   };

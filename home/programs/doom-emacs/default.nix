@@ -98,8 +98,8 @@
     # :app everywhere
     xclip
     xdotool
-    xorg.xwininfo
-    xorg.xprop
+    xwininfo
+    xprop
     # :lang cc
     # clang # moved to environment.systemPackages
     # clang-tools

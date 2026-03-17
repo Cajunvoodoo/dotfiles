@@ -2,13 +2,14 @@
   pkgs,
   config,
   inputs,
+  stdenv,
   ...
 }:
 let
   extra = ''
     set +x
     ${pkgs.util-linux}/bin/setterm -blank 0 -powersave off -powerdown 0
-    ${pkgs.xorg.xset}/bin/xset s off
+    ${pkgs.xset}/bin/xset s off
     ${pkgs.autorandr}/bin/autorandr --change
   '';
   polybarOpts = ''
@@ -23,15 +24,15 @@ in
     dialog # Dialog boxes on the terminal (to show key bindings)
     networkmanager_dmenu # networkmanager on dmenu
     xcape # keymaps modifier
-    xorg.xkbcomp # keymaps modifier
-    xorg.xmodmap # keymaps modifier
-    xorg.xrandr # display manager (X Resize and Rotate protocol)
+    xkbcomp # keymaps modifier
+    xmodmap # keymaps modifier
+    xrandr # display manager (X Resize and Rotate protocol)
     trayer
     xmobar
     kitty
     dmenu
     playerctl
-    inputs.xmobar-cajun.packages.${pkgs.system}.default
+    inputs.xmobar-cajun.packages.${pkgs.stdenv.hostPlatform.system}.default
     hack-font
     hackgen-nf-font
     hackgen-font

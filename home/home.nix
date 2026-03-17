@@ -75,7 +75,7 @@ rec {
       ExecStart = "${pkgs.writeShellScript "pull-kriegs-wallpaper" ''
         set -eu
         export DISPLAY=":0"
-        ${pkgs.xorg.xhost}/bin/xhost +local:
+        ${pkgs.xhost}/bin/xhost +local:
         ${
           inputs.cajun-wallpaper-tool.packages.${pkgs.stdenv.hostPlatform.system}.default
         }/bin/cajun-kriegs-wallpaper cajun
