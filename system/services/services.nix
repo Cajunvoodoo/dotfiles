@@ -11,6 +11,7 @@
     ./wpa-supplicant/default.nix
     ./yubico/default.nix
     ./keyboard/intercept.nix
+    ./angrr/default.nix
 
     # VPN
     ./vpn/default.nix
