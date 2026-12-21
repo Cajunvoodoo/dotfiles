@@ -27,7 +27,6 @@ in
     xkbcomp # keymaps modifier
     xmodmap # keymaps modifier
     xrandr # display manager (X Resize and Rotate protocol)
-    trayer
     xmobar
     kitty
     dmenu

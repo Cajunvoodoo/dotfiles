@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   programs.rofi = {
-    enable = true;
+    enable = false;
     terminal = "${pkgs.wezterm}/bin/wezterm";
     theme = ./theme.rafi;
   };

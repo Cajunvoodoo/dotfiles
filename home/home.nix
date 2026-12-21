@@ -14,7 +14,11 @@ rec {
   # nixpkgs.overlays =
   #   inputs.emacs-overlay.overlays;
 
-  xdg.userDirs.enable = true;
+  xdg.userDirs = {
+    enable = true;
+    setSessionVariables = true;
+  };
+
   home.homeDirectory = "/home/cajun";
   home = {
     stateVersion = "23.05";
@@ -26,6 +30,7 @@ rec {
 
   gtk = {
     enable = true;
+    gtk4.theme = null; # adopt the new behavior?
     iconTheme = {
       name = "Adwaita-dark";
       package = pkgs.adwaita-icon-theme;
@@ -75,6 +80,7 @@ rec {
       ExecStart = "${pkgs.writeShellScript "pull-kriegs-wallpaper" ''
         set -eu
         export DISPLAY=":0"
+        ${pkgs.busybox}/bin/sleep 10
         ${pkgs.xhost}/bin/xhost +local:
         ${
           inputs.cajun-wallpaper-tool.packages.${pkgs.stdenv.hostPlatform.system}.default

@@ -85,8 +85,6 @@
     (aspellWithDicts (
       ds: with ds; [
         en
-        en-computers
-        en-science
       ]
     ))
     # :tools editorconfig
@@ -94,7 +92,7 @@
     # :tools lookup & :lang org +roam
     sqlite
     # :lang latex & :lang org (latex previews)
-    texlive.combined.scheme-medium
+    texliveMedium
     # :app everywhere
     xclip
     xdotool

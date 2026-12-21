@@ -22,7 +22,7 @@
 
     cajun-wallpaper-tool = {
       url = "github:cajunvoodoo/wallpaper-tool";
-      inputs.nixpkgs.follows = "nixpkgs";
+      # inputs.nixpkgs.follows = "nixpkgs";
     };
 
     xmobar-cajun = {
@@ -57,7 +57,6 @@
         "x86_64-linux"
         "aarch64-linux"
         "aarch64-darwin"
-        "x86_64-darwin"
       ];
       perSystem =
         {

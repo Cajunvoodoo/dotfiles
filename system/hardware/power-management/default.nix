@@ -1,6 +1,18 @@
 { pkgs, ... }:
 {
   services.thermald.enable = true;
+
+  services.logind = {
+    settings.Login = {
+      HandleLidSwitch = "hibernate";
+      HandleLidSwitchExternalPower = "lock";
+      HandleLidSwitchDocked = "ignore";
+      HibernateDelaySeconds = 10;
+    };
+  };
+  # one of "ignore", "poweroff", "reboot", "halt", "kexec", "suspend",
+  # "hibernate", "hybrid-sleep", "suspend-then-hibernate", "lock"
+
   services.tlp = {
     enable = true;
     settings = {
