@@ -49,7 +49,7 @@ in
     environment = {
       XSECURELOCK_SAVER = "${saver_feh}";
       XSECURELOCK_COMPOSITE_OBSCURER = "0";
-      XSECURELOCK_FONT = "TX\\-02";
+      XSECURELOCK_FONT = "TX\\\\-02";
     };
 
     # Lock after 5 minutes of inactivity.
