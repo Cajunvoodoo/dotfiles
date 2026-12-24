@@ -5,9 +5,8 @@
   services.logind = {
     settings.Login = {
       HandleLidSwitch = "hibernate";
-      HandleLidSwitchExternalPower = "lock";
+      HandleLidSwitchExternalPower = "suspend";
       HandleLidSwitchDocked = "ignore";
-      HibernateDelaySeconds = 10;
     };
   };
   # one of "ignore", "poweroff", "reboot", "halt", "kexec", "suspend",
