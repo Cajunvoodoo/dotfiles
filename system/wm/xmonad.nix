@@ -81,16 +81,13 @@
 
   systemd.services.upower.enable = true;
 
-  # boot.initrd.kernelModules = ["nvidia"];
-
   hardware.nvidia = {
     modesetting.enable = true;
     powerManagement = {
       enable = true;
       finegrained = true;
     };
-    # open = true;
-    open = false;
+    open = true;
     nvidiaSettings = true;
     # package = config.boot.kernelPackages.nvidiaPackages.beta;
     # package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
