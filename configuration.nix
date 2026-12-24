@@ -258,6 +258,7 @@ in
       binutils
       net-tools
       bintools
+      file
       # busybox
       # toybox
 
@@ -307,6 +308,7 @@ in
 
       libreoffice
       vlc
+      ffmpeg
 
       neovim
     ];
