@@ -3,6 +3,7 @@
   cairo,
   dbus,
   fetchurl,
+  requireFile,
   fontconfig,
   freetype,
   glib,
@@ -35,7 +36,6 @@
   zlib,
 }:
 let
-  idaPath = /nix/store/pdfnr4ni7ajqcm1ylmg2cj9z0sylik8r-ida.zip;
   idaRun = "ida-pro_91_x64linux.run";
   idaPatch = "kg_patch/linux original + patched/patched/libida.so";
 in
@@ -43,14 +43,13 @@ stdenv.mkDerivation rec {
   pname = "ida-pro";
   version = "9.1sp1";
 
-  src =
-    if builtins.pathExists idaPath then
-      idaPath
-    else
-      builtins.error ''
-        please download and run `nix-store --add-fixed sha256 ~/Downloads/ida_pro_crack/ida.zip`
-        and to run this flake with --impure
-      '';
+  src = requireFile {
+    name = "ida.zip";
+    sha256 = "19qf2jz3b8fzn16adgdzl4csv89xlbad88xlx8q36d24nr47hshp";
+    message = ''
+      please download and run `nix-store --add-fixed sha256 ~/Downloads/ida_pro/ida.zip`
+    '';
+  };
 
   nativeBuildInputs = [
     unzip

@@ -75,6 +75,28 @@ myStartupHook = do
   spawn "ec" -- startup emacs as a client
 
 myStatusBar = SB.withSB $ SB.statusBarPropTo "_XMONAD_LOG_1" "xmobar-single" (pure simplePP)
+                        <> def { SB.sbLogHook = windowsLog }
+
+windowsWidth :: Int
+windowsWidth = 40
+
+windowsLog :: X ()
+windowsLog = do
+  ws <- gets windowset
+  let wins = W.integrate' . W.stack . W.workspace $ W.current ws
+  names <- mapM (fmap (take 12) . runQuery className) wins
+  let shown = fit 0 (zip wins names)
+      hidden = length wins - length shown
+      more = if hidden > 0 then " +" ++ show hidden else ""
+      visible = length (unwords (map snd shown) ++ more)
+      fmt (w, c) = (if Just w == W.peek ws then id else SBP.xmobarColor "gray50" "") (SBP.xmobarRaw c)
+  SB.xmonadPropLog' "_XMONAD_WINDOWS" $
+    unwords (map fmt shown) ++ more ++ replicate (windowsWidth - visible) ' '
+  where
+    fit _ [] = []
+    fit n ((w, c) : rest)
+      | n + length c > windowsWidth - 3 = []
+      | otherwise = (w, c) : fit (n + length c + 1) rest
 
 myKeybindings conf@XConfig {XMonad.modMask = modm} =
   keySet "Audio"

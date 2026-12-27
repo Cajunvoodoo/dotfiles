@@ -8,7 +8,6 @@
   ...
 }:
 let
-  rcuPath = /nix/store/ac3nspqhpfiysq0bqjfc5714cmd1m1af-rcu-4.0.33-fedora41.tar.gz;
   # NOTE: files can be found here: https://files.davisr.me/projects/rcu/download-59ck3sdT/develop/rcu-d2024.001q-fedora38.tar.gz
 in
 stdenv.mkDerivation rec {
@@ -17,14 +16,13 @@ stdenv.mkDerivation rec {
   pname = "rcu";
 
   # src = rcu-tar-path;
-  src =
-    if builtins.pathExists rcuPath then
-      rcuPath
-    else
-      builtins.error ''
-        please download and run `nix store add-file` with rcu-<version>.tar.gz
-        and to run this flake with --impure
-      '';
+  src = pkgs.requireFile {
+    name = "rcu-4.0.33-fedora41.tar.gz";
+    sha256 = "0j4zgpy91akz14fds6sws312zzw9j8zbx63zibrs10w58sbygbjw";
+    message = ''
+      please download and run `nix-store --add-fixed sha256 rcu-4.0.33-fedora41.tar.gz`
+    '';
+  };
 
   propagatedBuildInputs = [
     steam-run
