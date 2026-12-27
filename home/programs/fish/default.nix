@@ -46,13 +46,17 @@ in
 
     functions = {
       rebuild = ''
+        set -l prev $PWD
         cd ~/dotfiles
+        or return
         rm -f ~/.gtkrc-2.0 ~/.config/gtk-4.0/settings.ini ~/.config/gtk-4.0/gtk.css \
               ~/.config/gtk-3.0/settings.ini ~/.xmonad/xmonad-x86_64-linux
         nix fmt
-        sudo nixos-rebuild switch --flake /home/cajun/dotfiles/ --impure
+        sudo nixos-rebuild switch --flake /home/cajun/dotfiles/
+        set -l rc $status
         git --no-pager diff -U0 --color '*.nix'
-        cd -
+        cd $prev
+        return $rc
       '';
     };
 
