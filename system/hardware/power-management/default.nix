@@ -62,7 +62,7 @@
       # Hybrid Graphics Management
       RUNTIME_PM_DRIVER_DENYLIST = "mei_me";
 
-      # MEM_SLEEP_ON_AC = "s2idle";
+      MEM_SLEEP_ON_AC = "deep";
       MEM_SLEEP_ON_BAT = "deep";
     };
   };
