@@ -22,7 +22,7 @@
 
     cajun-wallpaper-tool = {
       url = "github:cajunvoodoo/wallpaper-tool";
-      # inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     xmobar-cajun = {
