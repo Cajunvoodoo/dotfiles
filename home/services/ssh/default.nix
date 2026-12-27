@@ -24,20 +24,19 @@
       ControlPersist = "no";
     };
 
-    matchBlocks = {
-      "cajun-desktop" = {
-        user = "Thomas";
-        controlMaster = "auto";
-        controlPath = "~/.ssh/cm-%r@%h:%p";
-        controlPersist = "20m";
-      };
-      "debian" = {
-        user = "cajun";
-        proxyJump = "cajun-desktop";
-        controlMaster = "auto";
-        controlPath = "~/.ssh/cm-%r@%h:%p";
-        controlPersist = "20m";
-      };
+    settings."cajun-desktop" = {
+      User = "Thomas";
+      ControlMaster = "auto";
+      ControlPath = "~/.ssh/cm-%r@%h:%p";
+      ControlPersist = "20m";
+    };
+
+    settings."debian" = {
+      User = "cajun";
+      ProxyJump = "cajun-desktop";
+      ControlMaster = "auto";
+      ControlPath = "~/.ssh/cm-%r@%h:%p";
+      ControlPersist = "20m";
     };
   };
 }
