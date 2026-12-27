@@ -11,7 +11,6 @@
     ./xmonad/default.nix
     ./polybar/default.nix
     ./xmobar/default.nix
-    ./rofi/default.nix
     # Browser
     # ./firefox/default.nix
     # Shell
