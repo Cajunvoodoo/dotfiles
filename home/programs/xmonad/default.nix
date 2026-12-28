@@ -65,29 +65,18 @@ in
       enableContribAndExtras = true;
       extraPackages =
         hp: with hp; [
-          aeson
-          async
-          bytestring
-          dbus
-          hinotify
-          http-conduit
-          monad-logger
-          stm
-          text
-          xmobar
+          megaparsec
         ];
       libFiles = {
-        # "Monitors.hs" = ./Monitors.hs;
-        # "Single.hs" = ./Single.hs;
-        # "Config.hs" = ./Config.hs;
-        "xmobars.sh" = ./xmobars.sh;
+        "Autostart.hs" = ./lib/Autostart.hs;
       };
       config = ./xmonad.hs;
     };
   };
-  # home.file = {
-  #   ".config/xmobar/xmobar.hs".source = ./Single.hs;
-  #   ".config/xmobar/Config.hs".source = ./Config.hs;
-  #   ".config/xmobar/Monitors.hs".source = ./Monitors.hs;
-  # };
+  xdg.configFile."xmonad/autostart".text = ''
+    1: {class="Emacs", spawnTimeout=10} ec
+    2: {class="firefox", spawnTimeout=10} firefox
+    3: {class="discord-ptb", spawnTimeout=20} discord-ptb
+  '';
+
 }

@@ -11,13 +11,9 @@ import XMonad.Hooks.StatusBar as SB
 import XMonad.Hooks.StatusBar.PP as SBP
 
 import XMonad.Util.EZConfig
-import XMonad.Util.Loggers
--- NOTE: Importing XMonad.Util.Ungrab is only necessary for versions
--- < 0.18.0! For 0.18.0 and up, this is already included in the
--- XMonad import and will generate a warning instead!
-import XMonad.Util.Ungrab
 import XMonad.Util.NamedActions
-import XMonad.Util.Run
+
+import Autostart
 
 import XMonad.Layout.Magnifier
 import XMonad.Layout.ThreeColumns
@@ -28,51 +24,39 @@ import qualified XMonad.Layout.MultiToggle as MT
 import qualified XMonad.StackSet as W
 
 import XMonad.Hooks.EwmhDesktops
-import XMonad.Hooks.DynamicLog
 import Graphics.X11.ExtraTypes.XF86
-import Control.Concurrent (forkIO)
-import Control.Monad (void)
 import Data.List (stripPrefix, isPrefixOf)
 import Data.Maybe (fromMaybe)
-import System.IO
-import Data.Ratio ((%))
 
 
 main :: IO ()
 main = do
-  -- barpipe <- spawnPipe "xmobar-single"
   xmonad
     . ewmhFullscreen
     . ewmh
-    -- . withEasySB (statusBarPropTo "_XMONAD_LOG_1" "xmobar-single" (pure simplePP)) myToggleStrutsKey
     . myStatusBar
     . docks
     . addDescrKeys ((mod4Mask, xK_F1), unlines . showKmSimple) myKeybindings
     $ myConfig
 
-myToggleStrutsKey XConfig{modMask = modm} = (modm, xK_b)
-
 myConfig = def
     { modMask    = mod4Mask      -- Rebind Mod to the Super key
     , layoutHook = myLayout      -- Use custom layouts
-    , manageHook = myManageHook  -- Match on certain windows
+    , manageHook = autostartManageHook <> myManageHook  -- Match on certain windows
     , focusFollowsMouse = False
     , clickJustFocuses   = False
     , terminal = "kitty"
     , normalBorderColor  = "#dddddd" -- light gray (default)
     , focusedBorderColor = "#1681f2" -- blue
     , startupHook = myStartupHook
-    -- , logHook = dynamicLogWithPP $ simplePP barpipe
     }
   `additionalKeysP`
     [ ("M-S-z", spawn "xscreensaver-command -lock")
     , ("M-C-s", unGrab *> spawn "scrot -s"        )
-    -- , ("M-f"  , spawn "firefox"                   )
     ]
 
 myStartupHook = do
-  -- spawn "/home/cajun/.xmonad/lib/xmobars.sh"
-  spawn "ec" -- startup emacs as a client
+  autostart
 
 myStatusBar = SB.withSB $ SB.statusBarPropTo "_XMONAD_LOG_1" "xmobar-single" (pure simplePP)
                         <> def { SB.sbLogHook = windowsLog }
@@ -157,12 +141,6 @@ myManageHook = composeAll
      let prefix pre = isPrefixOf pre wTitle
      pure $ prefix "Emacs Everywhere" || prefix "emacs-everywhere"
 
-{-
--- | Move the window to the floating layer.
-doFloat :: ManageHook
-doFloat = ask >>= \w -> doF . W.float w . snd =<< liftX (floatLocation w)
--}
-
 myLayout = avoidStrutsOn [U] (fullscreenFull (smartBorders (avoidStrutsOn [U] Full)) ||| tiled ||| Mirror tiled ||| threeCol)
   where
     threeCol = magnifiercz' 1.3 $ ThreeColMid nmaster delta ratio
@@ -171,43 +149,13 @@ myLayout = avoidStrutsOn [U] (fullscreenFull (smartBorders (avoidStrutsOn [U] Fu
     ratio    = 1/2    -- Default proportion of screen occupied by master pane
     delta    = 3/100  -- Percent of screen to increment by when resizing panes
 
-myXmobarPP :: PP
-myXmobarPP = def
-    { ppSep             = magenta " • "
-    , ppTitle           = shorten 25
-    , ppTitleSanitize   = xmobarStrip
-    , ppCurrent         = wrap " " "" . xmobarBorder "Top" "#8be9fd" 2
-    , ppHidden          = white . wrap " " ""
-    , ppHiddenNoWindows = lowWhite . wrap " " ""
-    , ppUrgent          = red . wrap (yellow "!") (yellow "!")
-    , ppOrder           = \[ws, l, _, wins] -> [ws, l, wins]
-    , ppExtras          = [logTitles formatFocused formatUnfocused]
-    }
-  where
-    formatFocused   = wrap (white    "[") (white    "]") . magenta . ppWindow
-    formatUnfocused = wrap (lowWhite "[") (lowWhite "]") . blue    . ppWindow
-
-    -- | Windows should have *some* title, which should not not exceed a
-    -- sane length.
-    ppWindow :: String -> String
-    ppWindow = xmobarRaw . (\w -> if null w then "untitled" else w) . shorten 30
-
-    blue, lowWhite, magenta, red, white, yellow :: String -> String
-    magenta  = xmobarColor "#ff79c6" ""
-    blue     = xmobarColor "#bd93f9" ""
-    white    = xmobarColor "#f8f8f2" ""
-    yellow   = xmobarColor "#f1fa8c" ""
-    red      = xmobarColor "#ff5555" ""
-    lowWhite = xmobarColor "#bbbbbb" ""
-
--- simplePP :: PP
+simplePP :: PP
 simplePP = SBP.def { SBP.ppLayout = const ""
                    , SBP.ppHidden = const ""
                    , SBP.ppCurrent = SBP.xmobarColor "gray40" ""
                    , SBP.ppTitle = ellipsis 35 . stripOrg
                    , SBP.ppSep = ":"
                    , SBP.ppUrgent = const (SBP.xmobarColor "orangered3" "" "*")
-                   -- , SBP.ppOutput = hPutStrLn barpipe
                    }
   where ellipsis n s | length s > n = take (n - 3) s ++ " ..."
                      | otherwise = s
