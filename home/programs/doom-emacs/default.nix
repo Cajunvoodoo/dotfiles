@@ -14,9 +14,20 @@
 
   programs.emacs = {
     enable = true;
-    # package = pkgs.emacs-gtk;
+    package = pkgs.emacs-gtk;
     # package = pkgs.emacs-unstable;
     extraPackages = epkgs: [
+      (epkgs.treesit-grammars.with-grammars (grammars: [
+        grammars.tree-sitter-c
+        grammars.tree-sitter-cmake
+        grammars.tree-sitter-cpp
+        grammars.tree-sitter-cuda
+        grammars.tree-sitter-glsl
+        grammars.tree-sitter-haskell
+        grammars.tree-sitter-nix
+        grammars.tree-sitter-yaml
+        grammars.tree-sitter-zig
+      ]))
       epkgs.vterm
       epkgs.irony
       epkgs.irony-eldoc
@@ -27,10 +38,9 @@
   # Enable Emacs daemon
   services.emacs = {
     enable = true;
-    package = pkgs.emacs-gtk;
     startWithUserSession = "graphical";
     socketActivation.enable = true;
-    # defaultEditor = true;
+    defaultEditor = true;
     client = {
       enable = true;
     };
