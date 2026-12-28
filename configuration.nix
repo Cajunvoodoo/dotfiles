@@ -253,7 +253,6 @@ in
       obs-studio
       zoom-us
 
-      # TODO: after switching to a flake, use `github:viperML/nh` instead
       nix-output-monitor
       binutils
       net-tools

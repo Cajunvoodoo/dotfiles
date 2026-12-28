@@ -51,6 +51,5 @@
     };
   };
 
-  # TODO: add store roots to the files I've added manually.
   nix.gc.automatic = true;
 }

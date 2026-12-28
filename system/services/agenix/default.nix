@@ -35,11 +35,6 @@
     owner = "cajun";
   };
 
-  age.secrets.nordvpn-token = {
-    file = ./secrets/nordvpn-token.age;
-    owner = "cajun";
-  };
-
   # age.secrets.spotify = {
   #   file = ./secrets/spotify.age;
   #   owner = "cajun";

@@ -22,7 +22,7 @@
     ./doom-emacs/default.nix
     # Audio & Music
     ./audacity/default.nix
-    # Screenshot Utility TODO: configure xmonad keybinding for fireshot
+    # Screenshot Utility
     ./fireshot/default.nix
     # Misc
     ./feh/default.nix

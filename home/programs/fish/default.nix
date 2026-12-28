@@ -103,14 +103,6 @@ in
       # Working on windows systems results in bad habits
       abbr --add ipconfig ifconfig
 
-      # Connect to nordvpn, using wgnord and a secret accessed via sudo
-      alias nord-login="sudo wgnord l (cat /run/agenix/nordvpn-token)"
-      # FIXME: agenix bullshit, nix flake bullshit, home-manager bullshit, this is hell
-
-      alias nord-connect='sudo wgnord c (cat /run/agenix/nordvpn-token)'
-
-      alias nord-login-and-connect="nord-login; nord-connect"
-
       set EDITOR emacs
       set PAGER moor
     '';
