@@ -58,6 +58,8 @@ in
   xsession = {
     enable = true;
 
+    numlock.enable = true;
+
     initExtra = extra + polybarOpts;
 
     windowManager.xmonad = {

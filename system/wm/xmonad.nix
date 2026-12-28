@@ -18,7 +18,10 @@
     displayManager = {
       defaultSession = "none+xmonad";
       # TODO: ssdm theming
-      sddm.enable = true;
+      sddm = {
+        enable = true;
+        autoNumlock = true;
+      };
     };
 
     libinput = {
