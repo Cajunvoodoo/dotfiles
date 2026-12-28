@@ -15,6 +15,7 @@ import XMonad.Util.NamedActions
 
 import Autostart
 
+import XMonad.Layout.LayoutModifier (ModifiedLayout)
 import XMonad.Layout.Magnifier
 import XMonad.Layout.ThreeColumns
 import XMonad.Layout.MultiToggle.Instances
@@ -39,6 +40,17 @@ main = do
     . addDescrKeys ((mod4Mask, xK_F1), unlines . showKmSimple) myKeybindings
     $ myConfig
 
+-- | Type synonym for my layout. Holy hell this is a mess.
+type MyLayout =
+  ModifiedLayout
+    AvoidStruts
+    ( Choose
+        (ModifiedLayout FullscreenFull (ModifiedLayout SmartBorder
+            (ModifiedLayout AvoidStruts Full)))
+        (Choose Tall (Choose (Mirror Tall) (ModifiedLayout Magnifier ThreeCol)))
+    )
+
+myConfig :: XConfig MyLayout
 myConfig = def
     { modMask    = mod4Mask      -- Rebind Mod to the Super key
     , layoutHook = myLayout      -- Use custom layouts
@@ -55,9 +67,11 @@ myConfig = def
     , ("M-C-s", unGrab *> spawn "scrot -s"        )
     ]
 
+myStartupHook :: X ()
 myStartupHook = do
   autostart
 
+myStatusBar :: LayoutClass l Window => XConfig l -> XConfig l
 myStatusBar = SB.withSB $ SB.statusBarPropTo "_XMONAD_LOG_1" "xmobar-single" (pure simplePP)
                         <> def { SB.sbLogHook = windowsLog }
 
@@ -77,11 +91,13 @@ windowsLog = do
   SB.xmonadPropLog' "_XMONAD_WINDOWS" $
     unwords (map fmt shown) ++ more ++ replicate (windowsWidth - visible) ' '
   where
+    fit :: Int -> [(Window, String)] -> [(Window, String)]
     fit _ [] = []
     fit n ((w, c) : rest)
       | n + length c > windowsWidth - 3 = []
       | otherwise = (w, c) : fit (n + length c + 1) rest
 
+myKeybindings :: XConfig Layout -> [((KeyMask, KeySym), NamedAction)]
 myKeybindings conf@XConfig {XMonad.modMask = modm} =
   keySet "Audio"
     [ key "Mute"          (0, xF86XK_AudioMute              ) $ spawn "amixer -q set Master toggle"
@@ -122,8 +138,13 @@ myKeybindings conf@XConfig {XMonad.modMask = modm} =
     [ key "Take Screenshot" (0, xK_Print) $ spawn "flameshot gui"
     ]
   where
+    keySet :: String -> [((KeyMask, KeySym), NamedAction)] -> [((KeyMask, KeySym), NamedAction)]
     keySet s ks = subtitle s : ks
+
+    key :: String -> (KeyMask, KeySym) -> X () -> ((KeyMask, KeySym), NamedAction)
     key n k a = (k, addName n a)
+
+    playerctl :: String -> String
     playerctl c  = "playerctl --player=spotify,%any " <> c
 
     xmobarToggleCommand :: String
@@ -136,17 +157,28 @@ myManageHook = composeAll
     , isDialog            --> doFloat
     ]
  where
+   emacsEverywhere :: Query Bool
    emacsEverywhere = do
      wTitle <- title
      let prefix pre = isPrefixOf pre wTitle
      pure $ prefix "Emacs Everywhere" || prefix "emacs-everywhere"
 
+myLayout :: MyLayout Window
 myLayout = avoidStrutsOn [U] (fullscreenFull (smartBorders (avoidStrutsOn [U] Full)) ||| tiled ||| Mirror tiled ||| threeCol)
   where
+    threeCol :: ModifiedLayout Magnifier ThreeCol Window
     threeCol = magnifiercz' 1.3 $ ThreeColMid nmaster delta ratio
+
+    tiled :: Tall Window
     tiled    = Tall nmaster delta ratio
+
+    nmaster :: Int
     nmaster  = 1      -- Default number of windows in the master pane
+
+    ratio :: Rational
     ratio    = 1/2    -- Default proportion of screen occupied by master pane
+
+    delta :: Rational
     delta    = 3/100  -- Percent of screen to increment by when resizing panes
 
 simplePP :: PP
@@ -157,6 +189,10 @@ simplePP = SBP.def { SBP.ppLayout = const ""
                    , SBP.ppSep = ":"
                    , SBP.ppUrgent = const (SBP.xmobarColor "orangered3" "" "*")
                    }
-  where ellipsis n s | length s > n = take (n - 3) s ++ " ..."
-                     | otherwise = s
-        stripOrg s = fromMaybe s (stripPrefix "~/org/doc/" s)
+  where
+    ellipsis :: Int -> String -> String
+    ellipsis n s | length s > n = take (n - 3) s ++ " ..."
+                 | otherwise = s
+
+    stripOrg :: String -> String
+    stripOrg s = fromMaybe s (stripPrefix "~/org/doc/" s)
