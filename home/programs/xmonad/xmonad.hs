@@ -63,8 +63,7 @@ myConfig = def
     , startupHook = myStartupHook
     }
   `additionalKeysP`
-    [ ("M-S-z", spawn "xscreensaver-command -lock")
-    , ("M-C-s", unGrab *> spawn "scrot -s"        )
+    [ ("M-S-z", spawn "lock-screen")
     ]
 
 myStartupHook :: X ()

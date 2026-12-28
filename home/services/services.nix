@@ -12,6 +12,17 @@ let
       --xinerama-index="$XSCREENSAVER_SAVER_INDEX" \
       -F "$IMAGE_PATH"
   '';
+
+  lock-screen = pkgs.writeShellApplication {
+    name = "lock-screen";
+    runtimeInputs = [ pkgs.xsecurelock ];
+    text = ''
+      export XSECURELOCK_SAVER="${saver_feh}"
+      export XSECURELOCK_COMPOSITE_OBSCURER=0
+      export XSECURELOCK_FONT="TX\\-02"
+      exec xsecurelock
+    '';
+  };
 in
 
 {
@@ -31,8 +42,8 @@ in
     ./music/music.nix
   ];
 
-  home.packages = with pkgs; [
-    xsecurelock
+  home.packages = [
+    lock-screen
   ];
 
   services.xidlehook = {
@@ -45,18 +56,11 @@ in
     not-when-audio = true;
     not-when-fullscreen = true;
 
-    # Preserve XSecureLock environment variables.
-    environment = {
-      XSECURELOCK_SAVER = "${saver_feh}";
-      XSECURELOCK_COMPOSITE_OBSCURER = "0";
-      XSECURELOCK_FONT = "TX\\\\-02";
-    };
-
     # Lock after 5 minutes of inactivity.
     timers = [
       {
         delay = 5 * 60;
-        command = "${pkgs.xsecurelock}/bin/xsecurelock";
+        command = "${lock-screen}/bin/lock-screen";
       }
     ];
   };
