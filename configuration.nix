@@ -346,9 +346,6 @@ in
     ];
   };
 
-  # This is REQUIRED for xscreensaver or similar to authenticate correctly.
-  security.pam.services.xscreensaver.enable = true;
-
   programs.steam = {
     enable = true;
     remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
