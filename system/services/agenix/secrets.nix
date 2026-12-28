@@ -7,16 +7,4 @@ in
   "github.age".publicKeys = [ cajun ];
 
   "nuwave.age".publicKeys = [ cajun ];
-
-  "wireguard.age".publicKeys = [ cajun ];
-
-  "rmfakecloud-env.age".publicKeys = [ cajun ];
-
-  "rmfakecloud-https.key.age".publicKeys = [ cajun ];
-
-  "rmfakecloud-https.crt.age".publicKeys = [ cajun ];
-
-  # "spotify.age".publicKeys = [cajun];
-  # "binary-ninja.tar.gz.age".publicKeys = [cajun];
-  # "rcu.tar.gz.age".publicKeys = [cajun];
 }

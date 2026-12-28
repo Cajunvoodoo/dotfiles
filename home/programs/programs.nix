@@ -9,10 +9,6 @@
   imports = [
     # Desktop
     ./xmonad/default.nix
-    ./polybar/default.nix
-    ./xmobar/default.nix
-    # Browser
-    # ./firefox/default.nix
     # Shell
     ./fish/default.nix
     # Tools

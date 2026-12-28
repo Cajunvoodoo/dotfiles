@@ -15,8 +15,5 @@
 
     # VPN
     ./vpn/default.nix
-
-    # Postgres
-    ./postgresql/default.nix
   ];
 }

@@ -4,7 +4,6 @@
   inputs = {
     flake-parts.url = "github:hercules-ci/flake-parts";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixos-hardware.url = "github:NixOS/nixos-hardware";
     # cajun-xmonad = "file:///home/cajun/Projects/Haskell/xmonad-flake";
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -13,11 +12,6 @@
     agenix = {
       url = "github:ryantm/agenix";
       # follows = "nixpkgs";
-    };
-
-    emacs-overlay = {
-      url = "github:nix-community/emacs-overlay";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     cajun-wallpaper-tool = {
@@ -29,14 +23,6 @@
       url = "github:cajunvoodoo/xmobar-cajun";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    binary-ninja = {
-      url = "github:jchv/nix-binary-ninja";
-    };
-
-    # pwndbg-src = {
-    #   url = "github:pwndbg/pwndbg";
-    # };
   };
 
   outputs =
@@ -88,19 +74,11 @@
 
             config = {
               allowUnfree = true;
-              packageOverrides = pkgs: {
-                # "package" = pkgs."package".overrideAttrs (attrs: {...})
-                intel-vaapi-driver = pkgs.intel-vaapi-driver.override { enableHybridCodec = true; };
-              };
-
               permittedInsecurePackages = [
                 "dotnet-runtime-wrapped-7.0.20"
                 "dotnet-runtime-7.0.20"
               ];
             };
-            overlays = [
-              inputs.emacs-overlay.overlay # breaks doom on 30.??
-            ];
           };
           specialArgs = {
             inherit inputs;
@@ -110,7 +88,6 @@
           modules = [
             ./configuration.nix
             ./power.nix
-            # inputs.nixos-hardware.nixosModules.system76-gaze18
             # agenix
             # agenix.nixosModules.default
             # home manager
@@ -127,21 +104,5 @@
           ];
         };
       };
-
-      # homeManagerModules = {
-      #   everything = import ./home/home.nix;
-      # };
-
-      # homeConfigurations = {
-      #   # FIXME replace with your username@hostname
-      #   "cajun@cajun" = inputs.home-manager.lib.homeManagerConfiguration {
-      #     pkgs = inputs.nixpkgs.legacyPackages.x86_64-linux; # Home-manager requires 'pkgs' instance
-      #     extraSpecialArgs = {inherit (self) outputs; inherit inputs;};
-      #     modules = [
-      #       # > Our main home-manager configuration file <
-      #       ./home/home.nix
-      #     ];
-      #   };
-      # };
     };
 }

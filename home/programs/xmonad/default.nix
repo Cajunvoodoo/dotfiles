@@ -6,16 +6,12 @@
   ...
 }:
 let
-  extra = ''
+  sessionInit = ''
     set +x
     ${pkgs.util-linux}/bin/setterm -blank 0 -powersave off -powerdown 0
     ${pkgs.xset}/bin/xset s off
     ${pkgs.autorandr}/bin/autorandr --change
-  '';
-  polybarOpts = ''
     ${pkgs.feh}/bin/feh --bg-scale ${config.xdg.userDirs.pictures}/wallpaper.jpg &
-    ${pkgs.blueman}/bin/blueman-applet &
-    ${pkgs.networkmanagerapplet}/bin/nm-applet --sm-disable --indicator &
   '';
   #TODO: add xcape to the above
 in
@@ -27,7 +23,6 @@ in
     xkbcomp # keymaps modifier
     xmodmap # keymaps modifier
     xrandr # display manager (X Resize and Rotate protocol)
-    xmobar
     kitty
     dmenu
     playerctl
@@ -60,7 +55,7 @@ in
 
     numlock.enable = true;
 
-    initExtra = extra + polybarOpts;
+    initExtra = sessionInit;
 
     windowManager.xmonad = {
       enable = true;
@@ -76,9 +71,9 @@ in
     };
   };
   xdg.configFile."xmonad/autostart".text = ''
-    1: {class="Emacs", spawnTimeout=10} ec
-    2: {class="firefox", spawnTimeout=10} firefox
-    3: {class="discord-ptb", spawnTimeout=20} discord-ptb
+    1: {class="Emacs", spawnTimeout=30} ec
+    2: {class="firefox", spawnTimeout=30} firefox
+    3: {class="discord-ptb", spawnTimeout=40} discordptb
   '';
 
 }

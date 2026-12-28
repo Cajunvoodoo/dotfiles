@@ -5,17 +5,9 @@
   ...
 }:
 {
-  #for emacs-unstable
-  #nixpkgs.overlays = [
-  #(import (builtins.fetchTarball {
-  #url = https://github.com/nix-community/emacs-overlay/archive/master.tar.gz;
-  #}))
-  #];
-
   programs.emacs = {
     enable = true;
     package = pkgs.emacs-gtk;
-    # package = pkgs.emacs-unstable;
     extraPackages = epkgs: [
       (epkgs.treesit-grammars.with-grammars (grammars: [
         grammars.tree-sitter-c
@@ -60,17 +52,12 @@
     ## Emacs itself
     binutils
     coreutils
-    # 28.2 + native-comp
-    #((emacsPackagesFor pkgs.emacs-gtk).emacsWithPackages
-    #(epkgs: [ epkgs.vterm ]))
-
     # necessary for vterm
     cmake
     gnumake
     gcc
     libtool
 
-    # emacsPackages.agda-input
     emacs.pkgs.agda2-mode
     emacs.pkgs.agda-editor-tactics
 
@@ -88,7 +75,6 @@
     imagemagick
     zstd
     sqlite
-    # gcc # moved to environment.systemPackages
 
     ## Module dependencies
     # :checkers spell
@@ -108,9 +94,6 @@
     xdotool
     xwininfo
     xprop
-    # :lang cc
-    # clang # moved to environment.systemPackages
-    # clang-tools
     # github copilot
     nodejs_22
 
@@ -121,14 +104,7 @@
     fira-code-symbols
     noto-fonts
     font-awesome
-    # iosevka
-    # iosevka-bin
     iosevka-comfy.comfy-wide
-    # iosevka-comfy.comfy-wide-duo
-    # iosevka-comfy.comfy-wide-fixed
-    # iosevka-comfy.comfy-wide-motion
-    # iosevka-comfy.comfy-wide-motion-duo
-    # iosevka-comfy.comfy-wide-motion-fixed
     # modeline
     nerd-font-patcher
 

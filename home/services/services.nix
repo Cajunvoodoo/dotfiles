@@ -64,28 +64,4 @@ in
       }
     ];
   };
-
-  # home.packages = with pkgs; [
-  #   xsecurelock
-  #   xss-lock
-  # ];
-
-  # services.screen-locker = {
-  #   enable = true;
-  #   inactiveInterval = 5;
-  #   lockCmdEnv = [
-  #     # "XSECURELOCK_FONT=TX\\-02"
-  #     "XSECURELOCK_SAVER=${saver_feh}"
-  #     "XSECURELOCK_COMPOSITE_OBSCURER=0"
-  #   ];
-  #   xss-lock = {
-  #     screensaverCycle = 10 * 60;
-  #     extraOptions = [
-  #       "-n ${pkgs.xsecurelock}/libexec/xsecurelock/dimmer"
-  #       "-l"
-  #     ];
-  #   };
-  #   lockCmd = "${pkgs.xsecurelock}/bin/xsecurelock";
-  #   # lockCmd = "${pkgs.xss-lock}/bin/xss-lock  -- ${pkgs.xsecurelock}/bin/xsecurelock";
-  # };
 }

@@ -9,38 +9,11 @@
   lib,
   ...
 }:
-let
-  # nix-gaming = import (builtins.fetchTarball "https://github.com/fufexan/nix-gaming/archive/master.tar.gz");
-  # nh = import (builtins.fetchTarball "https://github.com/viperML/nh/archive/master.tar.gz");
-  # nixd = import (builtins.fetchTarball "https://github.com/nix-community/nixd/archive/refs/tags/2.0.2.tar.gz");
-  # xmonad-config = (import /home/cajun/Projects/Haskell/xmonad-flake).nixosModules;
-in
 {
   imports = [
     #include system configuration, which does not rely on home-manager
     ./system/system.nix
-    # <home-manager/nixos>
-    # nix-gaming.nixosModules.pipewireLowLatency
-    # (nh.nixosModules)
   ];
-
-  # nixpkgs.overlays = [
-  #   (self: super: {
-  #     cajun-xmonad = (builtins.getFlake "/home/cajun/Projects/Haskell/xmonad-flake").nixosModules.default;
-  #   })
-  #   # (newPkg: oldPkgs: {
-  #   #   haskellPackages = oldPkgs.haskellPackages.override (old: {
-  #   #     overrides = oldPkgs.lib.composeExtensions (old.overrides or (_: _: {  }))
-  #   #       (self: super: {
-  #   #         cajun-xmonad = self.callCabal2nix "cajun-xmonad" /home/cajun/Projects/Haskell/xmonad-flake {};
-  #   #       });
-  #   #   });
-  #   # })
-  # ];
-
-  # cajun.desktop.wm = {
-  #   enable = true;
-  # };
 
   nix = {
     package = pkgs.lixPackageSets.stable.lix;
@@ -53,14 +26,10 @@ in
       experimental-features = [
         "nix-command"
         "flakes"
-        # "ca-derivations"
       ];
       trusted-users = [ "@wheel" ];
       substituters = [
         "https://cache.nixos.org/"
-        # "https://cache.ners.ch/haskell"
-        # "https://cache.ners.ch/trilby"
-        # "https://nix-gaming.cachix.org"
         "https://nix-community.cachix.org"
         "https://pre-commit-hooks.cachix.org"
         "https://pwndbg.cachix.org"
@@ -68,15 +37,12 @@ in
       trusted-public-keys = [
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
         "haskell:WskuxROW5pPy83rt3ZXnff09gvnu80yovdeKDw5Gi3o="
-        # "trilby:AKUGezHi4YbPHCaCf2+XnwWibugjHOwGjH78WqRUnzU="
-        # "nix-gaming.cachix.org-1:nbjlureqMbRAxR1gJ/f3hxemL9svXaZF/Ees8vCUUs4="
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
         "pre-commit-hooks.cachix.org-1:Pkk3Panw5AW24TOv6kz3PvLhlH8puAsJTBbOPmBo7Rc="
         "pwndbg.cachix.org-1:HhtIpP7j73SnuzLgobqqa8LVTng5Qi36sQtNt79cD3k="
       ];
     };
     nixPath = [
-      # "nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos"
       "nixpkgs=${inputs.nixpkgs}" # FLAKE, NIXD
       #FIXME: make this dependent on a variable instead of strictly cajun
       "/nix/var/nix/profiles/per-user/root/channels"
@@ -94,7 +60,6 @@ in
   };
 
   # Use the latest kernel version.
-  # boot.kernelPackages = pkgs.linuxPackages_latest;
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
     extraModulePackages = with config.boot.kernelPackages; [ xpadneo ];
@@ -105,9 +70,6 @@ in
   # Support bluetooth xbox controller.
   hardware.xpadneo.enable = true;
   hardware.steam-hardware.enable = true;
-
-  # Deal with the consequences of using the latest kernel
-  # boot.crashDump.enable = true;
 
   # Enables NixOS to compile and run software for these systems using
   # qemu emulation.
@@ -135,14 +97,6 @@ in
   boot.initrd.luks.devices."luks-d89b562b-2f43-4f4e-b811-f712bec9c992".keyFile =
     "/crypto_keyfile.bin";
 
-  # networking.hostName = "cajun"; # Define your hostname.
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-  # networking.wg-quick.interfaces = {
-  #   wg0 = {
-  #     configFile = "/home/cajun/dotfiles/system/services/vpn/documents/creds/11/wireguard/11-eight.conf";
-  #   };
-  # };
-
   # required for MagicDNS to work
   services.resolved.enable = true;
   systemd.network.wait-online.enable = false;
@@ -161,15 +115,7 @@ in
     };
   };
 
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
-  # Enable networking
-  # networking.networkmanager.enable = true;
-
   # Set your time zone.
-  # time.timeZone = "America/New_York";
   time.timeZone = null;
   services.automatic-timezoned.enable = true;
 
@@ -205,7 +151,6 @@ in
   };
 
   # Enable sound with pipewire.
-  # sound.enable = true;
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {
@@ -213,19 +158,6 @@ in
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    # If you want to use JACK applications, uncomment this
-    #jack.enable = true;
-
-    # use the example session manager (no others are packaged yet so this is enabled by default,
-    # no need to redefine it in your config for now)
-    #media-session.enable = true;
-    # lowLatency = {
-    #   # enable this module
-    #   enable = true;
-    #   # defaults (no need to be set unless modified)
-    #   quantum = 64;
-    #   rate = 48000;
-    # };
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
@@ -247,7 +179,6 @@ in
       firefox
       fish
       niv
-      # nil
       nixd # A better nix language server
       slack
       obs-studio
@@ -258,15 +189,10 @@ in
       net-tools
       bintools
       file
-      # busybox
-      # toybox
 
       units
 
-      # vmware-workstation
       sshfs
-
-      # inputs.pwndbg-src
 
       steam-run
 
@@ -286,7 +212,6 @@ in
 
       remmina # RDP
 
-      # gnuradio
       arandr # you know why
       htop
       ncdu
@@ -318,15 +243,6 @@ in
     gui.enable = true;
   };
 
-  # services.xrdp = {
-  #   enable = true;
-  #   openFirewall = true;
-  #   defaultWindowManager = "~/.xsession";
-  #   audio.enable = true;
-  # };
-
-  # programs.openvpn3.enable = true;
-
   # Dynamic loader assistance for pre-build binaries
   programs.nix-ld = {
     enable = true;
@@ -350,54 +266,27 @@ in
     enable = true;
     remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
     dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
-    # extraCompatPackages = [
-    #   # add the packages that you would like to have in Steam's extra compatibility packages list
-    #   # pkgs.luxtorpeda
-    #   # inputs.nix-gaming.packages.${pkgs.system}.proton-ge
-    #   nix-gaming.packages.${pkgs.hostPlatform.system}.proton-ge
-    #   # etc.
-    # ];
   };
 
-  # Allow unfree packages
-  # nixpkgs.config.allowUnfree = true;
-  # Allow broken packages
-  # nixpkgs.config.allowBroken = true;
-
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
   environment.sessionVariables = {
     NIXD_FLAGS = "--inlay-hints=true --semantic-tokens=true";
   };
 
+  # List packages installed in system profile. To search, run:
+  # $ nix search wget
   environment.systemPackages = with pkgs; [
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-    #  wget
-    # system76-firmware
-    # system76-keyboard-configurator
     dmenu
     # SOLUTION: write a function that just runs it normally, rather than making
     # a new default.nix and whatnot
-    (callPackage ./rcu {
-      #rcu-tar-path = config.age.secrets."rcu.tar.gz".path;
-    })
+    (callPackage ./rcu { })
 
     (callPackage ./binaryninja.nix { python = python3; })
     (callPackage ./ida.nix { })
 
-    # (callPackage ./binaryninja {
-    #   #binary-ninja-path = config.age.secrets."binary-ninja.tar.gz".file;
-    # })
-    # (inputs.binary-ninja.packages.${pkgs.system}.binary-ninja-personal.overrideAttrs (old: {
-    #   src = /nix/store/a0hgfba2ppclbvshv1rwgjraikspa17q-binary-linux-personal.zip;
-    # }))
-    #
     steam-run
     freetype
     wireshark
-    # shit that doesn't work on nixos? Probably need to sink a few hours here
-    # cloudflare-warp
-    #
     spice-gtk
     # server management
     terraform
@@ -407,24 +296,9 @@ in
     man-pages
     man-pages-posix
 
-    # jetbrains.idea-ultimate
-    # jetbrains.jdk
-    # graalvm11-ce
-    # (jetbrains.rider.overrideAttrs (attrs: {
-    #   nativeBuildInputs =
-    #     jetbrains.rider.nativeBuildInputs
-    #     ++ [
-    #       icu
-    #       pkgconf
-    #     ];
-    # }))
     icu # requirement for dotnet & rider
-    # jdk11
     fontconfig
     virtiofsd
-    # python3
-    # nix-gaming.packages.${pkgs.hostPlatform.system}.proton-ge
-    #haskell.packages.ghc92.ghc
     wireguard-ui
     wireguard-tools
 
@@ -432,41 +306,6 @@ in
     vintagestory
     beyond-all-reason
   ];
-
-  # virtualisation.vmware.host.enable = true;
-
-  # programs.ssh = {
-  #   startAgent = true;
-  #   extraConfig = ''
-  #   '';
-  # };
-
-  # security.wrappers.spice-client-glib-usb-acl-helper.source = "${pkgs.spice-gtk}/bin/spice-client-glib-usb-acl-helper";
-  # TODO: move symlinks like graalvm to dedicated file
-  # environment.etc."jdks/graalvm11-ce".source = "${pkgs.graalvm11-ce}";
-  # services.cloudflared.tunnels.nuccdc.warp-routing.enabled = true;
-  # services.cloudflared = {
-  #   enable = true;
-  # };
-
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
-
-  # List services that you want to enable:
-
-  # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
-
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions

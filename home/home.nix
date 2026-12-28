@@ -5,14 +5,9 @@
 }:
 rec {
   imports = [
-    #./textEditors/neovim.nix
-    #./textEditors/emacs/main.nix
     ./programs/programs.nix
     ./services/services.nix
   ];
-
-  # nixpkgs.overlays =
-  #   inputs.emacs-overlay.overlays;
 
   xdg.userDirs = {
     enable = true;
@@ -48,8 +43,6 @@ rec {
     };
 
     Timer = {
-      # OnCalendar = "*-*-1 00:00:00";
-      # OnBootSec = "2min";
       OnCalendar = "daily";
       AccuracySec = "1h";
       Persistent = true;
@@ -88,37 +81,9 @@ rec {
         ${pkgs.feh}/bin/feh --bg-scale ${home.homeDirectory}/Pictures/wallpaper.jpg
       ''}";
     };
-
-    # serviceConfig = {
-    #   Type = "oneshot";
-    #   User = "cajun";
-    #   ProtectHome = "off";
-    # };
   };
-
-  #  home.file = {
-  #    eww = {
-  #      source = ./other/eww;
-  #      recursive = true;
-  #      target = "./.config/eww/";
-  #    };
-  #
-  #  };
 
   programs.wezterm = {
     enable = true;
-    #    settings = {
-    #      main = {
-    #        term = "xterm-256color";
-    #        font = "Iosevka:size=14";
-    #        dpi-aware = "yes";
-    #      };
-    #      mouse = {
-    #        hide-when-typing = "yes";
-    #                        };
-    #                        colors = {
-    #                          background = "0x282a36";
-    #                        };
-    #    };
   };
 }

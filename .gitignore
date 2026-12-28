@@ -3,4 +3,6 @@
 /binaryninja/binaryninja_personal_dev_linux.zip
 /binaryninja/result
 /result
-/system/services/vpn/
+/system/services/vpn/db/
+/system/services/vpn/**/*.tar.gz
+/system/services/vpn/**/*.zip

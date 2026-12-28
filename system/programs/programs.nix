@@ -1,8 +1,6 @@
 { ... }:
 {
   imports = [
-    # Utility
-    # ./audacity/default.nix
     # Audio & Music
     ./spotify/default.nix
     # WM Setup
