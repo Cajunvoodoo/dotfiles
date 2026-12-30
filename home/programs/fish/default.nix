@@ -72,6 +72,9 @@ in
 
       set -g fish_greeting
 
+      # Accept the autosuggestion with Shift-Enter
+      bind shift-enter accept-autosuggestion
+
       abbr --add envrc direnv
 
       abbr --add r direnv reload
