@@ -51,5 +51,6 @@
     };
   };
 
-  nix.gc.automatic = true;
+  # Nix GC will clear anything I use that requires IFD.
+  nix.gc.automatic = false;
 }
