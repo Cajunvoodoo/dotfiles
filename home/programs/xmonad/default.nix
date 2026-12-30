@@ -25,6 +25,7 @@ in
     xrandr # display manager (X Resize and Rotate protocol)
     kitty
     dmenu
+    pulseaudio
     playerctl
     inputs.xmobar-cajun.packages.${pkgs.stdenv.hostPlatform.system}.default
     hack-font

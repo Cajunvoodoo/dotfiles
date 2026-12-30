@@ -99,9 +99,9 @@ windowsLog = do
 myKeybindings :: XConfig Layout -> [((KeyMask, KeySym), NamedAction)]
 myKeybindings conf@XConfig {XMonad.modMask = modm} =
   keySet "Audio"
-    [ key "Mute"          (0, xF86XK_AudioMute              ) $ spawn "amixer -q set Master toggle"
-    , key "Lower volume"  (0, xF86XK_AudioLowerVolume       ) $ spawn "amixer -q set Master 5%-"
-    , key "Raise volume"  (0, xF86XK_AudioRaiseVolume       ) $ spawn "amixer -q set Master 5%+"
+    [ key "Mute"          (0, xF86XK_AudioMute              ) $ spawn "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+    , key "Lower volume"  (0, xF86XK_AudioLowerVolume       ) $ spawn "pactl set-sink-volume @DEFAULT_SINK@ -5%"
+    , key "Raise volume"  (0, xF86XK_AudioRaiseVolume       ) $ spawn "pactl set-sink-volume @DEFAULT_SINK@ +5%"
     , key "Play / Pause"  (0, xF86XK_AudioPlay              ) $ spawn $ playerctl "play-pause"
     , key "Stop"          (0, xF86XK_AudioStop              ) $ spawn $ playerctl "stop"
     , key "Previous"      (0, xF86XK_AudioPrev              ) $ spawn $ playerctl "previous"
