@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -63,5 +64,26 @@ in
         command = "${lock-screen}/bin/lock-screen";
       }
     ];
+  };
+
+  # Lock the screen when suspending/hibernating, as xidlehook doesn't handle lid
+  # closing properly.
+  systemd.user.services.xss-lock = {
+    Unit = {
+      Description = "Lock the screen before sleep";
+      After = [ "graphical-session.target" ];
+      PartOf = [ "graphical-session.target" ];
+    };
+    Service = {
+      ExecStart = lib.concatStringsSep " " [
+        "${pkgs.xss-lock}/bin/xss-lock"
+        "--session \${XDG_SESSION_ID}"
+        "--transfer-sleep-lock"
+        "--"
+        (lib.getExe lock-screen)
+      ];
+      Restart = "always";
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
   };
 }
