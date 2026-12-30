@@ -8,6 +8,7 @@
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILW6BE298UYhCRPh5nkCsWfAuDlouCoZE83JRR80dEan Cajunvoodoo GitHub Signing Key";
   programs.git = {
     enable = true;
+    lfs.enable = true;
     # package = pkgs.git;
 
     settings = {
