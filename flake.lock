@@ -208,11 +208,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798675060,
-        "narHash": "sha256-AFhPDVZGcuTy8MPXlFfQp8xb+qguAcm6PqXQ+EGnb3k=",
+        "lastModified": 1798686741,
+        "narHash": "sha256-mSCMt2P9mKR1Of1wrxVaHABIF0fNrChVm85doKMQgZs=",
         "owner": "cajunvoodoo",
         "repo": "xmobar-cajun",
-        "rev": "77ee238ed2c5ef626c5662b96d9597529a972bad",
+        "rev": "e666a1cf9ac04144bdbe0c6c2b0df1d91597de8d",
         "type": "github"
       },
       "original": {
